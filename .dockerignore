@@ -1,0 +1,14 @@
+.git
+.vs
+.idea
+**/bin
+**/obj
+**/TestResults
+**/*.user
+**/*.suo
+**/.env
+pgr-teste-tecnico-senior/**
+!pgr-teste-tecnico-senior/legado/
+!pgr-teste-tecnico-senior/legado/**
+!pgr-teste-tecnico-senior/sql/
+!pgr-teste-tecnico-senior/sql/schema.sql

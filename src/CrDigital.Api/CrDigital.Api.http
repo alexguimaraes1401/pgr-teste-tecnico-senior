@@ -1,0 +1,6 @@
+@CrDigital.Api_HostAddress = http://localhost:5122
+
+GET {{CrDigital.Api_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

@@ -1,0 +1,11 @@
+FROM mcr.microsoft.com/dotnet/sdk:10.0
+WORKDIR /workspace
+
+COPY src/CrDigital.Api/CrDigital.Api.csproj src/CrDigital.Api/
+COPY tests/CrDigital.Api.Tests/CrDigital.Api.Tests.csproj tests/CrDigital.Api.Tests/
+RUN dotnet restore tests/CrDigital.Api.Tests/CrDigital.Api.Tests.csproj
+
+COPY src/ src/
+COPY tests/ tests/
+
+CMD ["dotnet", "test", "tests/CrDigital.Api.Tests/CrDigital.Api.Tests.csproj", "--no-restore"]

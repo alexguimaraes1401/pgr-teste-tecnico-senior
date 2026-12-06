@@ -1,0 +1,5 @@
+id,nome,unidade,meta,limite_verde,limite_amarelo
+1,Delay,%,8,4,8
+2,Speed Loss,%,10,5,10
+3,Waste,%,5,2.5,5
+4,OEE,%,85,85,75

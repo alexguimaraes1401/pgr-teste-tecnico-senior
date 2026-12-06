@@ -1,0 +1,13 @@
+CREATE INDEX IF NOT EXISTS ix_reuniao_planta_nivel_id ON reuniao (planta_id, nivel, id);
+CREATE INDEX IF NOT EXISTS ix_reuniao_inicio_id ON reuniao (inicio, id);
+CREATE INDEX IF NOT EXISTS ix_plano_acao_reuniao_status ON plano_acao (reuniao_id, concluido, status);
+CREATE INDEX IF NOT EXISTS ix_piap_status_top3_id ON piap (status, top3, id);
+CREATE INDEX IF NOT EXISTS ix_piap_reuniao_id ON piap (reuniao_id, id);
+CREATE INDEX IF NOT EXISTS ix_escalonamento_niveis_id ON escalonamento (nivel_origem, nivel_destino, id);
+CREATE INDEX IF NOT EXISTS ix_escalonamento_piap_id ON escalonamento (piap_id, id);
+CREATE INDEX IF NOT EXISTS ix_dashboard_snapshot_planta_periodo_id ON dashboard_snapshot (planta_id, periodo DESC, id DESC);
+CREATE INDEX IF NOT EXISTS ix_indicador_valor_planta_periodo_id ON indicador_valor (planta_id, periodo, id);
+CREATE INDEX IF NOT EXISTS ix_indicador_valor_dashboard_lookup ON indicador_valor (planta_id, indicador_id, periodo, id DESC);
+CREATE INDEX IF NOT EXISTS ix_meta_indicador_lookup ON meta_indicador (planta_id, indicador_id, periodo, id DESC);
+CREATE INDEX IF NOT EXISTS ix_plano_acao_reuniao_id ON plano_acao (reuniao_id, id);
+CREATE INDEX IF NOT EXISTS ix_comentario_entidade_data ON comentario (entidade_tipo, entidade_id, criado_em DESC, id DESC);

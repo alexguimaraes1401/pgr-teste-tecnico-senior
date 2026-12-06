@@ -1,0 +1,179 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "Compose: Start API",
+			"type": "shell",
+			"command": "docker",
+			"args": [
+				"compose",
+				"up",
+				"--build",
+				"-d"
+			],
+			"problemMatcher": []
+		},
+		{
+			"label": "Compose: Stop Services",
+			"type": "shell",
+			"command": "docker",
+			"args": [
+				"compose",
+				"down"
+			],
+			"problemMatcher": []
+		},
+		{
+			"label": "Tests: Run in Container",
+			"type": "shell",
+			"command": "docker",
+			"args": [
+				"compose",
+				"run",
+				"--build",
+				"--rm",
+				"tests"
+			],
+			"problemMatcher": []
+		},
+		{
+			"label": "API: Smoke Checks",
+			"type": "shell",
+			"command": "powershell.exe",
+			"args": [
+				"-NoProfile",
+				"-ExecutionPolicy",
+				"Bypass",
+				"-File",
+				"scripts/smoke.ps1"
+			],
+			"problemMatcher": []
+		},
+		{
+			"label": "Benchmark: Start Legacy Container",
+			"type": "shell",
+			"command": "docker",
+			"args": [
+				"compose",
+				"--profile",
+				"benchmark",
+				"up",
+				"--build",
+				"-d",
+				"legacy"
+			],
+			"problemMatcher": []
+		},
+		{
+			"label": "Benchmark: Compare Contract Content",
+			"type": "shell",
+			"command": "powershell.exe",
+			"args": [
+				"-NoProfile",
+				"-ExecutionPolicy",
+				"Bypass",
+				"-File",
+				"scripts/compare.ps1"
+			],
+			"problemMatcher": []
+		},
+		{
+			"label": "Benchmark: Concurrent Read-Only Load",
+			"type": "shell",
+			"command": "node",
+			"args": [
+				"scripts/load-test.js",
+				"10",
+				"10"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Benchmark: Compare Latency",
+			"type": "shell",
+			"command": "powershell.exe",
+			"args": [
+				"-NoProfile",
+				"-ExecutionPolicy",
+				"Bypass",
+				"-File",
+				"scripts/benchmark.ps1"
+			],
+			"problemMatcher": []
+		},
+		{
+			"label": "Run Final API Smoke Tests",
+			"type": "shell",
+			"command": "powershell.exe",
+			"args": [
+				"-NoProfile",
+				"-ExecutionPolicy",
+				"Bypass",
+				"-File",
+				"scripts/smoke.ps1"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Run Final Unit Tests Container",
+			"type": "shell",
+			"command": "docker",
+			"args": [
+				"compose",
+				"run",
+				"--build",
+				"--rm",
+				"tests"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Apply Dashboard Lookup Index",
+			"type": "shell",
+			"command": "docker",
+			"args": [
+				"compose",
+				"exec",
+				"-T",
+				"database",
+				"psql",
+				"-U",
+				"pgr_dev",
+				"-d",
+				"pgr_teste",
+				"-c",
+				"CREATE INDEX IF NOT EXISTS ix_indicador_valor_dashboard_lookup ON indicador_valor (planta_id, indicador_id, periodo, id DESC);"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Verify Dashboard After Index",
+			"type": "shell",
+			"command": "curl.exe",
+			"args": [
+				"-sS",
+				"http://localhost:3301/api/dashboard/1?pageSize=1"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Final Performance Comparison",
+			"type": "shell",
+			"command": "powershell.exe",
+			"args": [
+				"-NoProfile",
+				"-ExecutionPolicy",
+				"Bypass",
+				"-File",
+				"scripts/benchmark.ps1"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		}
+	]
+}
