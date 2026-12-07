@@ -66,7 +66,7 @@ public static class CollectionRoutes
             return InvalidPage();
         }
 
-        var fingerprint = CursorCodec.Fingerprint(plantaId, normalizedLevel, normalizedShift);
+        var fingerprint = CursorCodec.Fingerprint("reunioes", plantaId, normalizedLevel, normalizedShift);
         long afterId = 0;
         var hasCursor = page.Cursor is not null;
         if (hasCursor && !CursorCodec.TryDecodeId(page.Cursor, fingerprint, out afterId))
@@ -140,7 +140,7 @@ public static class CollectionRoutes
             return InvalidPage();
         }
 
-        var fingerprint = CursorCodec.Fingerprint(normalizedStatus, normalizedTop3);
+        var fingerprint = CursorCodec.Fingerprint("piaps", normalizedStatus, normalizedTop3);
         long afterId = 0;
         var hasCursor = page.Cursor is not null;
         if (hasCursor && !CursorCodec.TryDecodeId(page.Cursor, fingerprint, out afterId))
@@ -207,7 +207,7 @@ public static class CollectionRoutes
             return InvalidPage();
         }
 
-        var fingerprint = CursorCodec.Fingerprint(origin, destination);
+        var fingerprint = CursorCodec.Fingerprint("escalonamentos", origin, destination);
         long afterId = 0;
         var hasCursor = page.Cursor is not null;
         if (hasCursor && !CursorCodec.TryDecodeId(page.Cursor, fingerprint, out afterId))
@@ -264,7 +264,7 @@ public static class CollectionRoutes
         }
 
         var effectiveSize = dias.HasValue ? Math.Min(page.PageSize, dias.Value) : page.PageSize;
-        var fingerprint = CursorCodec.Fingerprint(plantaId, dias);
+        var fingerprint = CursorCodec.Fingerprint("dashboard", plantaId, dias);
         DateOnly afterPeriod = default;
         long afterId = 0;
         var hasCursor = page.Cursor is not null;

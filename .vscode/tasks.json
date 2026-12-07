@@ -174,6 +174,66 @@
 			],
 			"isBackground": false,
 			"problemMatcher": []
+		},
+		{
+			"label": "Validate Step 2 HTTP Contracts",
+			"type": "shell",
+			"command": "powershell.exe",
+			"args": [
+				"-NoProfile",
+				"-ExecutionPolicy",
+				"Bypass",
+				"-File",
+				"scripts/test-contracts.ps1"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Validate Step 2 Against Local Reference Image",
+			"type": "shell",
+			"command": "powershell.exe",
+			"args": [
+				"-NoProfile",
+				"-ExecutionPolicy",
+				"Bypass",
+				"-File",
+				"scripts/test-contracts.ps1",
+				"-ReferenceImage",
+				"pgr-api:latest"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Benchmark: Step 3 IPv4 Comparison",
+			"type": "shell",
+			"command": "powershell.exe",
+			"args": [
+				"-NoProfile",
+				"-ExecutionPolicy",
+				"Bypass",
+				"-Command",
+				"$env:API_BASE_URL='http://127.0.0.1:3301'; $env:LEGACY_API_BASE_URL='http://127.0.0.1:3302'; $env:BENCHMARK_ITERATIONS='10'; & './scripts/benchmark.ps1'"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Benchmark: Paired Revision Check",
+			"type": "shell",
+			"command": "powershell.exe",
+			"args": [
+				"-NoProfile",
+				"-ExecutionPolicy",
+				"Bypass",
+				"-File",
+				"scripts/compare-revisions.ps1",
+				"-ReferenceImage",
+				"pgr-contract-0a3e8745a14f4a178cc79d28e0076e21-api:latest"
+			],
+			"isBackground": false,
+			"problemMatcher": []
 		}
 	]
 }

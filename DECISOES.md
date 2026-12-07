@@ -18,6 +18,12 @@ As rotas que retornam coleções usarão paginação por cursor para limitar o v
 - Aplicável às coleções de reuniões, snapshots do dashboard, PIAPS e escalonamentos. Healthcheck e resumo de uma reunião não são paginados.
 - Erros de cursor ou tamanho inválido terão respostas documentadas no OpenAPI.
 
+## Dashboard e metas
+
+No dashboard, `dias=N` limita a janela aos N snapshots mais recentes da planta antes da paginação, em ordem decrescente de data e ID. Dois snapshots da mesma data ocupam duas posições: `dias=10` não garante dez datas distintas.
+
+No dashboard e no resumo da reunião, entre as metas da mesma planta, indicador e data, vale a de maior ID. O `tipo_periodo` acompanha esse registro; não há preferência por `DIA` ou `MES`. Sem valor numérico nessa meta, usa-se a meta do cadastro do indicador. Alterar a prioridade por periodicidade exige uma decisão de negócio.
+
 ## Verificação
 
 Os testes unitários cobrem limites/codificação de cursores e regras de efetividade e semáforo de KPI. O smoke automatizado percorre filtros, páginas seguintes, cursor inválido/incompatível, paginação terminal, respostas 400/404 e os campos de KPI do dashboard e resumo. A comparação com a referência valida conteúdo de reuniões, snapshots, PIAPS, escalonamentos e KPIs do resumo.

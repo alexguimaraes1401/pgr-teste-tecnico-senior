@@ -21,7 +21,7 @@ O `.env` versionado existe exclusivamente para avaliação local: a senha é fic
 
 ## Melhorias implementadas
 
-- Consultas paginadas por cursor nas coleções de reuniões, snapshots, PIAPS e escalonamentos. `pageSize` padrão 50, máximo 200; o cursor é vinculado aos filtros e a ordenação é estável.
+- Consultas paginadas por cursor nas coleções de reuniões, snapshots, PIAPs e escalonamentos. `pageSize` padrão 50, máximo 200. Use `nextCursor` apenas na mesma coleção e com os mesmos filtros. Cursores emitidos antes do vínculo por coleção retornam HTTP 400: reinicie pela primeira página, omitindo `cursor`.
 - Consultas parametrizadas e agregações no PostgreSQL, reduzindo consultas repetidas por registro. O resumo detalhado é carregado em lotes.
 - Dashboard retorna os quatro KPIs por snapshot e aplica metas, overrides disponíveis e semáforos.
 - Índices específicos para os filtros, relações e ordenações da API.
